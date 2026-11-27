@@ -1,0 +1,31 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt pyinstaller
+      - run: >
+          pyinstaller --noconfirm --onedir --windowed --name FarsiVoice --uac-admin
+          --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
+          --collect-all edge_tts --hidden-import=sounddevice farsi_voice.py
+      - run: Compress-Archive -Path dist\FarsiVoice -DestinationPath FarsiVoice-win.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FarsiVoice-win
+          path: FarsiVoice-win.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: FarsiVoice-win.zip
+          
