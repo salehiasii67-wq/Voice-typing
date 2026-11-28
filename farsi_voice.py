@@ -26,9 +26,10 @@ def make_icon(on):
 
 class App:
     def __init__(s):
-        s.on = False; s.q = queue.Queue(); s.last = " "; s.model = None; s.live = tk.BooleanVar(value=True); s.hist = []
+        s.on = False; s.q = queue.Queue(); s.last = " "; s.model = None; s.hist = []
         s.proc = Proc(load_dict(DICT_PATH))
         s.root = tk.Tk(); s.root.title("تایپ صوتی فارسی"); s.root.geometry("520x420")
+        s.live = tk.BooleanVar(master=s.root, value=True)
         s.root.attributes("-topmost", True)
         s.st = tk.Label(s.root, text="در حال بارگذاری مدل...", font=("Tahoma", 13)); s.st.pack(pady=6)
         ttk.Button(s.root, text=f"روشن/خاموش میکروفون ({HOTKEY})", command=s.toggle).pack(pady=3)
