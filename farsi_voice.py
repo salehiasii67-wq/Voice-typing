@@ -26,7 +26,7 @@ def make_icon(on):
 
 class App:
     def __init__(s):
-        s.on = False; s.q = queue.Queue(); s.last = " "; s.model = None; s.hist = []
+     s.on = False; s.q = queue.Queue(); s.last = " "; s.model = None; s.hist = []
         s.proc = Proc(load_dict(DICT_PATH))
         s.root = tk.Tk(); s.root.title("تایپ صوتی فارسی"); s.root.geometry("520x420")
         s.live = tk.BooleanVar(master=s.root, value=True)
