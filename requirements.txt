@@ -4,3 +4,6 @@ numpy
 keyboard
 pyperclip
 edge-tts
+pystray
+six
+pillow
