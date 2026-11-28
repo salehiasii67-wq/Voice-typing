@@ -18,7 +18,7 @@ jobs:
       - run: >
           pyinstaller --noconfirm --onedir --windowed --name FarsiVoice --uac-admin
           --collect-all faster_whisper --collect-all ctranslate2 --collect-all av
-          --collect-all edge_tts --collect-all pystray --hidden-import=sounddevice --hidden-import=farsi_voice --hidden-import=textproc run.py
+          --collect-all edge_tts --collect-all pystray --hidden-import=pystray --hidden-import=pystray._win32 --hidden-import=PIL.Image --hidden-import=PIL.ImageDraw --hidden-import=six --hidden-import=sounddevice --hidden-import=farsi_voice --hidden-import=textproc run.py
       - run: Compress-Archive -Path dist\FarsiVoice -DestinationPath FarsiVoice-win.zip
       - uses: actions/upload-artifact@v4
         with:
